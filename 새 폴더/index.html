@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Merry Christmas with Youngriz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Playfair+Display:wght@500;600&display=swap');
+:root{--pine:#123b32;--cream:#fffaf0;--red:#a83b42;--gold:#d8b978}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--pine);font-family:'Gowun Dodum',sans-serif}
+.hero{position:relative;overflow:hidden;text-align:center;padding:55px 18px 44px;background:linear-gradient(145deg,#092820,#174b3c 58%,#0b3028);color:#fffaf0}
+.hero:before,.hero:after{content:"✦  ·  ❄  ·  ✧  ·  ❄  ·  ✦";position:absolute;color:#e7d6ad;opacity:.45;letter-spacing:12px;font-size:16px;white-space:nowrap}
+.hero:before{top:17px;left:-5px}.hero:after{bottom:12px;right:-5px}
+.eyebrow{font-size:11px;letter-spacing:4px;color:#e6d3a6;margin-bottom:17px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(38px,9vw,66px);font-weight:600;line-height:1.08;margin:0 auto 14px}
+.subtitle{font-size:14px;letter-spacing:2px;color:#f3e9d4;margin:0}
+.snow{font-size:21px;color:#e5d5ae;margin-top:20px}
+.intro{max-width:760px;margin:auto;padding:26px 20px 17px;text-align:center;color:#567066;font-size:13px;line-height:1.8}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 18px;max-width:1000px;margin:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid #d7dfd4;background:#fffdf8;color:#476358;border-radius:99px;padding:9px 14px;font:inherit;font-size:12px;cursor:pointer}
+.tab.active{background:var(--pine);border-color:var(--pine);color:#fffaf0}
+main{max-width:1000px;margin:auto;padding:3px 18px 55px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:15px 2px 16px}
+.section-head h2{font-size:21px;margin:0;font-weight:normal}
+.section-head p{font-size:10px;color:#87988d;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.wallpaper{min-width:0;background:#fff;border:1px solid #e7e8df;border-radius:14px;padding:8px;box-shadow:0 5px 18px #173c2b0a}
+.preview{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#dce8df}
+.preview img{width:100%;height:100%;display:block;object-fit:cover}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:10px 2px 2px}
+.card-meta span{font-size:12px;color:#52685d}
+.download{border:0;border-radius:99px;background:var(--red);color:white;font:inherit;font-size:11px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.download:disabled{opacity:.6;cursor:wait}
+footer{text-align:center;background:#10372e;color:#e9e1cf;padding:27px 18px 30px;font-size:12px;line-height:1.9}
+footer strong{display:block;font-family:'Playfair Display',serif;font-size:20px;font-weight:500;color:#f5e6c2;margin-bottom:5px}
+@media(max-width:600px){
+ .hero{padding:49px 14px 40px}.subtitle{font-size:12px;letter-spacing:1px}
+ .intro{padding:22px 20px 15px}.tabs{padding-left:13px;padding-right:13px}
+ main{padding:0 12px 40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .wallpaper{padding:6px;border-radius:11px}.preview{border-radius:7px}
+ .card-meta{align-items:flex-start;flex-direction:column;padding:8px 2px 2px}
+ .card-meta span{font-size:11px}.download{width:100%;padding:8px}
+ .section-head h2{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="eyebrow">WITH YOUNGRIZ</div>
+ <h1>Merry<br>Christmas!</h1>
+ <p class="subtitle">초겨울의토끼 배경화면 공유</p>
+ <div class="snow">❄　✧　🎄　✧　❄</div>
+</header>
+<div class="intro">영리즈와 함께하는 연말!<br>마음에 드는 버전을 골라 휴대폰에 담아가세요.</div>
+<nav class="tabs" id="tabs" aria-label="배경화면 분류"></nav>
+<main>
+ <div class="section-head"><h2 id="sectionTitle">단체 ver</h2><p>각 버전별 배경화면 3종</p></div>
+ <div class="grid" id="wallpaperGrid"></div>
+</main>
+<footer><strong>Merry Christmas with Youngriz</strong>초겨울의토끼 배경화면 공유<br>Warm wishes for a lovely winter ✦</footer>
+<script>
+const categories = [
+ {name:"단체 ver", images:[
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/단체_1.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/단체_2.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/단체_3.png"
+ ], labels:["트리 오너먼트","눈이 와요","영리즈와 동물들"]},
+ {name:"우주성 ver", images:[
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/주성_2.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/주성_1.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/주성_3.png"
+ ], labels:["산타 주성","온천 주성","딸기 주성"]},
+ {name:"강민우 ver", images:[
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/민우_3.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/민우_2.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/민우_1.png"
+ ], labels:["퐁듀 민우","오너먼트 민우","깜고 민우"]},
+ {name:"구준원 ver", images:[
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/준원_3.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/준원_1.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/준원_2.png"
+ ], labels:["까꿍 준원","대롱대롱 준원","말티즈 준원"]},
+ {name:"최나준 ver", images:[
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/나준_2.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/나준_1.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/나준_3.png"
+ ], labels:["썰매 나준","오토바이 좋아 나준","소원 비는 나준"]},
+ {name:"이강오 ver", images:[
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/강오_3.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/강오_2.png",
+  "https://raw.githubusercontent.com/kkan99/ddoong/refs/heads/main/강오_1.png"
+ ], labels:["곰돌이 강오","눈사람 강오","좋아해 강오"]}
+];
+
+let selected=0;
+const tabs=document.getElementById('tabs');
+const grid=document.getElementById('wallpaperGrid');
+const title=document.getElementById('sectionTitle');
+
+function renderTabs(){
+ tabs.innerHTML='';
+ categories.forEach((cat,i)=>{
+  const b=document.createElement('button');
+  b.className='tab'+(i===selected?' active':'');
+  b.textContent=cat.name;
+  b.onclick=()=>{selected=i;renderTabs();renderCards()};
+  tabs.appendChild(b);
+ });
+}
+
+async function downloadImage(url,filename,button){
+ const original=button.textContent;
+ button.disabled=true;
+ button.textContent='준비 중…';
+ try{
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('download failed');
+  const blob=await response.blob();
+  const objectUrl=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=objectUrl;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
+  button.textContent='다운로드 완료';
+ }catch(e){
+  window.open(url,'_blank','noopener');
+  button.textContent='이미지 열기';
+ }
+ setTimeout(()=>{button.disabled=false;button.textContent=original},1800);
+}
+
+function safeFilePart(value){
+ return value.trim().replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'_');
+}
+
+function renderCards(){
+ const category=categories[selected];
+ title.textContent=category.name;
+ grid.innerHTML='';
+ category.images.forEach((url,i)=>{
+  const labelText=category.labels[i];
+  const card=document.createElement('article');
+  card.className='wallpaper';
+  const preview=document.createElement('div');
+  preview.className='preview';
+  const img=document.createElement('img');
+  img.src=url;
+  img.alt=labelText+' 배경화면';
+  img.loading='lazy';
+  img.onerror=()=>{preview.style.background='linear-gradient(145deg,#dce8df,#f3e6d4)';img.style.opacity='.25'};
+  preview.appendChild(img);
+
+  const meta=document.createElement('div');
+  meta.className='card-meta';
+  const label=document.createElement('span');
+  label.textContent=labelText;
+  const btn=document.createElement('button');
+  btn.className='download';
+  btn.textContent='다운로드';
+  const filename='Youngriz_'+safeFilePart(category.name)+'_'+safeFilePart(labelText)+'.png';
+  btn.onclick=()=>downloadImage(url,filename,btn);
+
+  meta.append(label,btn);
+  card.append(preview,meta);
+  grid.appendChild(card);
+ });
+}
+
+renderTabs();
+renderCards();
+</script>
+</body>
+</html>
